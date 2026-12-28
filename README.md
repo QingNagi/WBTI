@@ -1,9 +1,9 @@
 # WBTI · 野生保护羊人格测试
 # WBTI · Wild-Sheep Behavioral Type Indicator
 
-**WBTI**（Wild-Sheep Behavioral Type Indicator / 野生保护羊人格测试）是一款基于大五人格（Big Five）4+1 模型的趣味科普测验。完成 40 道题后，你会匹配到 16 种真实受胁或受保护的野生羊亚科（Caprinae）物种之一，并生成可下载的结果海报。
+**WBTI**（Wild-Sheep Behavioral Type Indicator / 野生保护羊人格测试）是一款基于大五人格（Big Five）4+1 模型的趣味科普测验。v2.1 使用 **30 题两阶段自适应测试（MST）**，从 **100 题校准题库**中动态出题。完成后你会匹配到 16 种真实受胁或受保护的野生羊亚科（Caprinae）物种之一，看到「契合拍档」，并生成可下载的结果海报。
 
-**WBTI** is a playful science-communication quiz built on a Big Five **4+1** model. After 40 items, you are matched to one of 16 real threatened or protected wild Caprinae species, then you can download a shareable result poster.
+**WBTI** is a playful science-communication quiz built on a Big Five **4+1** model. Version 2.1 uses a **30-question two-stage adaptive test (MST)** drawn from a **100-item calibrated bank**. You are matched to one of 16 real threatened or protected wild Caprinae species, shown compatible partners, and can download a shareable result poster.
 
 技术栈 / Stack: **Vite + React 18 + TypeScript + Tailwind CSS**
 
@@ -27,14 +27,34 @@ This quiz is for self-exploration and science communication only. It is **not** 
 
 ## 功能 / Features
 
-- **40 题大五人格 4+1 量表**：外向性 E、开放性 O、宜人性 A、尽责性 C 为主维，情绪敏锐度 N 为副维（`-A` 警觉 / `-C` 沉稳）
-- **40-item Big Five 4+1 inventory**: Extraversion, Openness, Agreeableness, and Conscientiousness as primary axes, with Neuroticism as the fifth (alert `-A` / calm `-C`)
+- **30 题两阶段自适应测试（MST）**：第 1 阶段 15 题完成初步画像，第 2 阶段按各维实时倾向再匹配 15 题深度追问；总题数恒为 30
+- **30-question two-stage adaptive test (MST)**: 15 routing items sketch a first profile, then 15 follow-up items are chosen from each dimension’s live tendency; the quiz always totals 30 items
+- **100 题校准题库** `src/data/adaptive_bank_100.json`：大五人格 4+1（外向性 E、开放性 O、宜人性 A、尽责性 C 为主维，情绪敏锐度 N 为副维 `-A` 警觉 / `-C` 沉稳）；每维最终 3 正 3 反
+- **100-item calibrated bank** at `src/data/adaptive_bank_100.json`: Big Five 4+1 (Extraversion, Openness, Agreeableness, and Conscientiousness as primary axes, Neuroticism as the fifth: alert `-A` / calm `-C`); each dimension ends with 3 forward and 3 reverse items
+- **答题界面不展示维度标签**，也没有随机预览跳过按钮；图鉴仍可打开单物种参考档案
+- **Quiz UI hides dimension tags** and has no random-preview skip; the atlas can still open a species reference profile
 - **16 种野生羊人格图鉴**：栖息地插画（`public/images/*.webp`）、保护徽章、IUCN 链接与筛选
 - **Atlas of 16 wild Caprinae types**: habitat illustrations (`public/images/*.webp`), conservation badges, IUCN links, and filters
+- **「契合拍档」**：结果页、图鉴与 PNG 海报均展示灵魂同频与互补王炸
+- **Compatible partners (契合拍档)**: soulmate (灵魂同频) and complementary (互补王炸) matches on the result page, atlas, and PNG poster
 - **结果海报生成**：在浏览器中绘制并下载分享图
 - **Result poster generator**: draws and downloads a share card in the browser
 - **品牌一键替换**：修改 `src/config/brand.ts` 后重新构建即可
 - **One-file branding**: edit `src/config/brand.ts` and rebuild
+- **手机浏览器适配**：覆盖 375–430px 宽度，兼容微信 / 抖音内置浏览器、Safari 与 Chrome；海报支持直接下载，并提供长按图片保存到相册的预览
+- **Mobile browser support**: laid out for 375–430px phones, including WeChat / Douyin in-app browsers, Safari, and Chrome; posters keep direct download and add a long-press-to-save preview
+
+### 自适应流程 / Adaptive flow
+
+1. 从 100 题库抽取第 1 阶段 15 题（5 维 × 3 题，覆盖不同子分面，五维交错）。
+2. 按该维标准化得分路由到 high / mid / low 分支（阈值见题库 `branchThresholds`）。
+3. 第 2 阶段再取 15 题互补深度追问；若回改第 1 阶段答案导致分支变化，只替换受影响维度的追问题。
+4. 用实际作答的 30 题加权计分，得到主码与副维。
+
+1. Draw 15 Stage-1 items from the 100-item bank (5 dimensions × 3 items, distinct facets, interleaved).
+2. Route each dimension to a high / mid / low branch from its normalized Stage-1 score (`branchThresholds` in the bank).
+3. Draw 15 Stage-2 complementary follow-ups. If a Stage-1 edit changes a branch, only that dimension’s follow-ups are replaced.
+4. Score the 30 answered items with weights to produce the primary code and fifth-axis suffix.
 
 ### 维度编码 / Dimension codes
 
@@ -185,12 +205,13 @@ This is a static front-end app. The deployable artifact is `dist/`. No backend i
 │   ├── App.tsx
 │   ├── config/brand.ts  # 品牌文案 / branding copy
 │   ├── data/
-│   │   ├── questionnaire.json   # 40 题量表 / 40-item inventory
-│   │   └── sheep_types_16.json  # 16 种物种档案 / 16 species profiles
+│   │   ├── adaptive_bank_100.json  # 100 题自适应题库 / 100-item adaptive bank
+│   │   ├── adaptiveBank.ts
+│   │   └── sheep_types_16.json     # 16 种物种档案与契合拍档 / 16 species + partners
 │   ├── components/      # 测验、结果、图鉴 / quiz, result, atlas
 │   └── utils/
-│       ├── scoring.ts   # 计分与保护徽章 / scoring and badges
-│       └── poster.ts    # 结果海报 / result poster
+│       ├── scoring.ts   # MST 路由、计分与保护徽章 / MST routing, scoring, badges
+│       └── poster.ts    # 结果海报（含契合拍档） / result poster with partners
 └── dist/                # 构建输出（不入库） / build output (gitignored)
 ```
 
@@ -198,6 +219,6 @@ This is a static front-end app. The deployable artifact is `dist/`. No backend i
 
 ## 许可与数据说明 / License and data notes
 
-量表结构参考公有领域大五人格研究框架（IPIP / Big Five），并与羊亚科行为生态学隐喻结合。物种保护信息用于科普展示，请以 IUCN 红色名录与各国主管部门的最新名录为准。
+量表结构参考公有领域大五人格研究框架（IPIP / Big Five / BFI-2-S），并结合两阶段自适应测试（MST）与羊亚科行为生态学隐喻。物种保护信息用于科普展示，请以 IUCN 红色名录与各国主管部门的最新名录为准。
 
-The inventory structure follows public-domain Big Five research (IPIP / Big Five), combined with Caprinae behavioral-ecology metaphors. Conservation facts are for science communication; treat the IUCN Red List and official national lists as the authoritative sources.
+The inventory structure follows public-domain Big Five research (IPIP / Big Five / BFI-2-S), combined with two-stage adaptive testing (MST) and Caprinae behavioral-ecology metaphors. Conservation facts are for science communication; treat the IUCN Red List and official national lists as the authoritative sources.

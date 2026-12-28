@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import {
+  Users,
+  ChevronRight,
   Download,
   RotateCcw,
   BookOpen,
@@ -17,15 +19,21 @@ import type { QuizResult } from '../types';
 import {
   DIM_SHORT_LABELS,
   getSpeciesImageUrl,
-  questionnaire,
+  adaptiveBank,
+  sheepTypes,
 } from '../utils/scoring';
-import { downloadResultPoster } from '../utils/poster';
+import {
+  downloadResultPoster,
+  shouldShowPosterSavePreview,
+  triggerPosterDownload,
+  type PosterAsset,
+} from '../utils/poster';
 import { ConservationBadges } from './ConservationBadges';
 
 interface ResultViewProps {
   result: QuizResult;
   onRestart: () => void;
-  onOpenAtlas: () => void;
+  onOpenAtlas: (speciesCode?: string) => void;
 }
 
 export function ResultView({
@@ -36,14 +44,20 @@ export function ResultView({
   const { species, dimensions, fullCode, subCode, isPreview } = result;
   const [downloading, setDownloading] = useState(false);
   const [downloadMsg, setDownloadMsg] = useState<string | null>(null);
+  const [posterPreview, setPosterPreview] = useState<PosterAsset | null>(null);
 
   const handleDownloadPoster = async () => {
     setDownloading(true);
     setDownloadMsg(null);
     try {
-      await downloadResultPoster(result);
-      setDownloadMsg('海报已生成并开始下载');
-      window.setTimeout(() => setDownloadMsg(null), 3000);
+      const asset = await downloadResultPoster(result);
+      if (shouldShowPosterSavePreview()) {
+        setPosterPreview(asset);
+        setDownloadMsg('若未自动保存，请长按海报图片保存到相册');
+      } else {
+        setDownloadMsg('海报已生成并开始下载');
+        window.setTimeout(() => setDownloadMsg(null), 3000);
+      }
     } catch (err) {
       console.error(err);
       setDownloadMsg('生成海报时遇到问题，请重试');
@@ -53,14 +67,15 @@ export function ResultView({
   };
 
   return (
-    <main className="max-w-4xl mx-auto px-4 pt-6 pb-16 space-y-5 animate-fade-slide">
+    <>
+    <main className="w-full max-w-4xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6 pb-[max(4rem,env(safe-area-inset-bottom))] space-y-4 sm:space-y-5 animate-fade-slide overflow-x-hidden">
       {isPreview && (
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900 flex items-center justify-between gap-2">
-          <span>当前为快速预览结果（随机样本），想测出你真实的本命野生羊可随时重测。</span>
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span>当前为图鉴物种参考档案，完成 30 题自适应测试即可测出属于你的本命野生羊。</span>
           <button
             type="button"
             onClick={onRestart}
-            className="font-bold underline underline-offset-2 shrink-0 hover:text-amber-700"
+            className="font-bold underline underline-offset-2 shrink-0 hover:text-amber-700 self-start min-h-[44px] sm:min-h-0"
           >
             去认真答题
           </button>
@@ -71,7 +86,7 @@ export function ResultView({
       <section className="bg-white border border-alpine-line rounded-[26px] shadow-card overflow-hidden">
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Habitat Geometric Artwork */}
-          <div className="md:col-span-5 bg-alpine-soft/60 p-5 sm:p-6 flex items-center justify-center">
+          <div className="md:col-span-5 bg-alpine-soft/60 p-4 sm:p-6 flex items-center justify-center">
             <div className="relative w-full max-w-[340px] aspect-square rounded-2xl overflow-hidden border border-alpine-line shadow-sm bg-white">
               <img
                 src={getSpeciesImageUrl(species.code)}
@@ -85,7 +100,7 @@ export function ResultView({
           </div>
 
           {/* Species Identity + SBTI Meme Spotlight */}
-          <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+          <div className="md:col-span-7 p-4 sm:p-8 flex flex-col justify-center min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold tracking-wider bg-alpine-forest text-white">
                 {fullCode}
@@ -95,10 +110,10 @@ export function ResultView({
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-alpine-ink tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-alpine-ink tracking-tight break-words">
               {species.chineseName}
             </h1>
-            <p className="mt-1 text-sm text-alpine-muted">
+            <p className="mt-1 text-sm text-alpine-muted break-words">
               <span>{species.englishName}</span>
               <span className="mx-1.5">·</span>
               <span className="italic">{species.scientificName}</span>
@@ -112,7 +127,7 @@ export function ResultView({
             <div className="mt-5 rounded-2xl bg-gradient-to-br from-[#eff6ef] to-[#f7faf6] border border-alpine-line p-4 sm:p-5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-alpine-sage mb-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>你的山野性格梗代号</span>
+                <span>你的山野性格代号</span>
               </div>
               <div className="text-lg sm:text-xl font-extrabold text-alpine-forest leading-snug">
                 「{species.memeTitle}」
@@ -123,12 +138,12 @@ export function ResultView({
             </div>
 
             {/* Action Buttons right in hero for instant sharing */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
                 disabled={downloading}
                 onClick={handleDownloadPoster}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-alpine-forest hover:bg-alpine-forest-dark text-white text-sm font-bold shadow-md transition-all disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-xl bg-alpine-forest hover:bg-alpine-forest-dark text-white text-sm font-bold shadow-md transition-all disabled:opacity-60"
               >
                 <Download className="w-4 h-4" />
                 <span>{downloading ? '正在绘制海报…' : '一键生成晒图海报 (PNG)'}</span>
@@ -136,7 +151,7 @@ export function ResultView({
               <button
                 type="button"
                 onClick={onRestart}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-alpine-soft text-alpine-forest border border-alpine-line text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 py-2.5 rounded-xl bg-white hover:bg-alpine-soft text-alpine-forest border border-alpine-line text-sm font-semibold transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>重测一次</span>
@@ -151,11 +166,11 @@ export function ResultView({
         </div>
       </section>
 
-      {/* 2. Humorous Profile (SBTI 吐槽素描) */}
-      <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-6 sm:p-7">
+      {/* 2. Daily Life Portrait */}
+      <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-4 sm:p-7">
         <h2 className="text-base sm:text-lg font-extrabold text-alpine-ink flex items-center gap-2 mb-3">
           <span className="w-2 h-5 rounded-full bg-alpine-forest inline-block" />
-          现代人类生活吐槽素描
+          日常真实写照
         </h2>
         <p className="text-sm sm:text-base text-alpine-ink/90 leading-8">
           {species.humorousProfile}
@@ -163,7 +178,7 @@ export function ResultView({
       </section>
 
       {/* 3. 5-Dimension Percentage Bars */}
-      <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-6 sm:p-7">
+      <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-4 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
           <h2 className="text-base sm:text-lg font-extrabold text-alpine-ink flex items-center gap-2">
             <span className="w-2 h-5 rounded-full bg-alpine-forest inline-block" />
@@ -181,8 +196,8 @@ export function ResultView({
             const fillPct = dim.isHigh ? dim.highPct : dim.lowPct;
             return (
               <div key={dim.key} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs sm:text-sm">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm min-w-0">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     <span
                       className={
                         dim.isHigh
@@ -241,7 +256,7 @@ export function ResultView({
       </section>
 
       {/* 4. Scientific Personality Manual + Strengths & Blind Spots + -C/-A Note */}
-      <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-6 sm:p-7 space-y-5">
+      <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-4 sm:p-7 space-y-5">
         <div>
           <h2 className="text-base sm:text-lg font-extrabold text-alpine-ink flex items-center gap-2 mb-3">
             <span className="w-2 h-5 rounded-full bg-alpine-forest inline-block" />
@@ -308,8 +323,8 @@ export function ResultView({
 
         {/* Collapsible Ecological Dossier */}
         <details className="group rounded-2xl border border-alpine-line bg-white overflow-hidden">
-          <summary className="px-4 sm:px-5 py-3.5 cursor-pointer list-none flex items-center justify-between text-sm font-bold text-alpine-forest hover:bg-alpine-soft/50 transition-colors">
-            <span>展开物种真实生态档案（分布 · 栖息地 · 维度对照）</span>
+          <summary className="px-4 sm:px-5 py-3.5 min-h-[48px] cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-bold text-alpine-forest hover:bg-alpine-soft/50 transition-colors">
+            <span className="min-w-0">展开物种真实生态档案（分布 · 栖息地 · 维度对照）</span>
             <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
           </summary>
           <div className="px-4 sm:px-5 pb-4 pt-1 text-sm text-alpine-ink/85 space-y-2.5 border-t border-alpine-line/60 leading-relaxed">
@@ -333,14 +348,75 @@ export function ResultView({
         </details>
       </section>
 
+      {/* 4.5. Compatible Partners (契合拍档) */}
+      {species.compatibleTypes && species.compatibleTypes.length > 0 && (
+        <section className="bg-white border border-alpine-line rounded-[22px] shadow-card p-4 sm:p-7">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between gap-1.5 mb-4">
+            <h2 className="text-base sm:text-lg font-extrabold text-alpine-ink flex items-center gap-2">
+              <span className="w-2 h-5 rounded-full bg-alpine-forest inline-block" />
+              契合拍档
+            </h2>
+            <span className="text-xs text-alpine-muted inline-flex items-center gap-1">
+              <Users className="w-3.5 h-3.5 text-alpine-sage" />
+              点击可查看拍档物种图鉴详情
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {species.compatibleTypes.map((partner) => {
+              const target = sheepTypes.find((s) => s.code === partner.code);
+              if (!target) return null;
+              const isSoulmate = partner.relation === '灵魂同频';
+              return (
+                <button
+                  key={partner.code}
+                  type="button"
+                  onClick={() => onOpenAtlas(target.code)}
+                  className="group w-full min-h-[48px] text-left rounded-2xl border border-alpine-line bg-alpine-soft/45 hover:bg-alpine-soft/90 hover:border-alpine-sage p-3.5 sm:p-4 transition-all flex items-start gap-3"
+                >
+                  <img
+                    src={getSpeciesImageUrl(target.code)}
+                    alt={target.chineseName}
+                    className="w-16 h-16 rounded-xl object-cover border border-alpine-line shrink-0 bg-white group-hover:scale-[1.03] transition-transform"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                          isSoulmate
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}
+                      >
+                        {partner.relation}
+                      </span>
+                      <span className="text-[11px] font-extrabold text-alpine-forest tracking-wider tabular-nums">
+                        {target.code}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-1 font-extrabold text-sm sm:text-base text-alpine-ink group-hover:text-alpine-forest transition-colors">
+                      <span className="truncate">{target.chineseName}</span>
+                      <ChevronRight className="w-4 h-4 shrink-0 text-alpine-muted group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                    <p className="mt-1 text-xs text-alpine-ink/80 leading-relaxed">
+                      {partner.reason}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* 5. Wildlife Conservation Charity Card */}
-      <section className="rounded-[24px] bg-gradient-to-br from-[#1f4433] via-[#285340] to-[#1e3d2f] text-white shadow-card p-6 sm:p-8">
+      <section className="rounded-[24px] bg-gradient-to-br from-[#1f4433] via-[#285340] to-[#1e3d2f] text-white shadow-card p-4 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-emerald-200">
             <HeartHandshake className="w-4 h-4" />
             <span>野生动物保护公益卡片</span>
           </div>
-          <span className="text-xs px-2.5 py-1 rounded-full bg-white/15 text-emerald-100 font-semibold">
+          <span className="text-xs px-2.5 py-1 rounded-full bg-white/15 text-emerald-100 font-semibold break-words max-w-full">
             {species.chinaProtection}
           </span>
         </div>
@@ -358,13 +434,13 @@ export function ResultView({
           “{species.conservationCallout}”
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-emerald-100/85">
-          <span>栖息地：{species.habitat}</span>
+        <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 text-xs text-emerald-100/85">
+          <span className="break-words">栖息地：{species.habitat}</span>
           <a
             href={species.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-emerald-200 hover:text-white underline underline-offset-4 font-semibold"
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-emerald-200 hover:text-white underline underline-offset-4 font-semibold"
           >
             <span>查看 IUCN 红色名录官方档案</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -373,12 +449,12 @@ export function ResultView({
       </section>
 
       {/* Bottom Action Bar */}
-      <section className="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <section className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 pt-2">
         <button
           type="button"
           disabled={downloading}
           onClick={handleDownloadPoster}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-alpine-forest hover:bg-alpine-forest-dark text-white text-sm font-bold shadow-md transition-all"
+          className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-alpine-forest hover:bg-alpine-forest-dark text-white text-sm font-bold shadow-md transition-all"
         >
           <Download className="w-4 h-4" />
           <span>{downloading ? '正在绘制海报…' : '下载竖版晒图海报 (PNG)'}</span>
@@ -386,24 +462,72 @@ export function ResultView({
         <button
           type="button"
           onClick={onRestart}
-          className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-alpine-soft text-alpine-forest border border-alpine-line text-sm font-semibold transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-alpine-soft text-alpine-forest border border-alpine-line text-sm font-semibold transition-colors"
         >
           <RotateCcw className="w-4 h-4" />
           <span>重测一次</span>
         </button>
         <button
           type="button"
-          onClick={onOpenAtlas}
-          className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-alpine-soft text-alpine-forest border border-alpine-line text-sm font-semibold transition-colors"
+          onClick={() => onOpenAtlas()}
+          className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-alpine-soft text-alpine-forest border border-alpine-line text-sm font-semibold transition-colors"
         >
           <BookOpen className="w-4 h-4" />
           <span>查看全部 16 种珍稀野生羊图鉴</span>
         </button>
       </section>
 
-      <footer className="text-center text-xs text-alpine-muted leading-relaxed pt-2 max-w-2xl mx-auto">
-        {questionnaire.meta.ethicsDisclaimer}
+      <footer className="text-center text-xs text-alpine-muted leading-relaxed pt-2 max-w-2xl mx-auto break-words">
+        {adaptiveBank.meta.ethicsDisclaimer}
       </footer>
     </main>
+
+      {posterPreview && (
+        <div
+          className="fixed inset-0 z-50 bg-alpine-ink/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setPosterPreview(null)}
+        >
+          <div
+            className="bg-white w-full sm:max-w-md max-h-[100dvh] sm:max-h-[92vh] overflow-y-auto rounded-t-[24px] sm:rounded-[24px] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-alpine-line px-4 py-3 flex items-center justify-between gap-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+              <div>
+                <div className="text-sm font-extrabold text-alpine-ink">保存晒图海报</div>
+                <p className="text-xs text-alpine-muted mt-0.5">
+                  微信 / 抖音等内置浏览器请长按图片，选择保存到相册
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPosterPreview(null)}
+                aria-label="关闭海报预览"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl hover:bg-alpine-soft text-alpine-muted"
+              >
+                关闭
+              </button>
+            </div>
+            <div className="p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3">
+              <img
+                src={posterPreview.dataUrl}
+                alt={`${species.chineseName} 晒图海报，长按可保存`}
+                className="poster-save-image w-full h-auto rounded-2xl border border-alpine-line bg-alpine-soft"
+              />
+              <p className="text-center text-xs text-alpine-forest font-semibold">
+                长按上方图片保存到相册
+              </p>
+              <button
+                type="button"
+                onClick={() => triggerPosterDownload(posterPreview)}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-alpine-forest text-white text-sm font-bold"
+              >
+                <Download className="w-4 h-4" />
+                再次尝试直接下载 PNG
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

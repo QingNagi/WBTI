@@ -4,6 +4,7 @@ import {
   DIM_SHORT_LABELS,
   getConservationBadges,
   getSpeciesImageUrl,
+  sheepTypes,
 } from './scoring';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -68,7 +69,36 @@ const IUCN_COLORS: Record<string, { bg: string; fg: string }> = {
 const FONT_STACK =
   '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif';
 
-export async function downloadResultPoster(result: QuizResult): Promise<void> {
+export interface PosterAsset {
+  dataUrl: string;
+  filename: string;
+}
+
+export function shouldShowPosterSavePreview(): boolean {
+  if (typeof navigator === 'undefined' || typeof window === 'undefined') {
+    return false;
+  }
+  const ua = navigator.userAgent || '';
+  const inAppBrowser =
+    /MicroMessenger|aweme|BytedanceWebview|NewsArticle|QQ\/|Weibo|AlipayClient|DingTalk|MQQBrowser/i.test(
+      ua
+    );
+  const mobileUa = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua);
+  const narrowViewport = window.matchMedia('(max-width: 640px)').matches;
+  return inAppBrowser || mobileUa || narrowViewport;
+}
+
+export function triggerPosterDownload(asset: PosterAsset): void {
+  const a = document.createElement('a');
+  a.href = asset.dataUrl;
+  a.download = asset.filename;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+export async function renderResultPoster(result: QuizResult): Promise<PosterAsset> {
   const W = 900;
   const H = 1580;
   const canvas = document.createElement('canvas');
@@ -287,6 +317,33 @@ export async function downloadResultPoster(result: QuizResult): Promise<void> {
 
   y += 14;
 
+  // 6.5. Compact Compatible Partners Strip
+  if (species.compatibleTypes && species.compatibleTypes.length > 0) {
+    const partnerParts = species.compatibleTypes.map((p) => {
+      const target = sheepTypes.find((s) => s.code === p.code);
+      const name = target ? target.chineseName : p.code;
+      return `${p.relation}：${name} (${p.code})`;
+    });
+    const partnerH = 62;
+    drawRoundedRect(ctx, innerX, y, innerW, partnerH, 16);
+    ctx.fillStyle = '#f2f7f2';
+    ctx.fill();
+    ctx.strokeStyle = '#d6e3d7';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#2d5a45';
+    ctx.font = `700 14px ${FONT_STACK}`;
+    ctx.fillText('契合拍档 · COMPATIBLE PARTNERS', W / 2, y + 23);
+
+    ctx.fillStyle = '#1a2720';
+    ctx.font = `700 17px ${FONT_STACK}`;
+    ctx.fillText(partnerParts.join('   |   '), W / 2, y + 48);
+
+    y += partnerH + 18;
+  }
+
   // 7. Wildlife Conservation Callout Banner
   ctx.font = `500 18px ${FONT_STACK}`;
   const calloutLines = wrapText(ctx, species.conservationCallout, innerW - 44);
@@ -315,12 +372,15 @@ export async function downloadResultPoster(result: QuizResult): Promise<void> {
   ctx.font = `500 15px ${FONT_STACK}`;
   ctx.fillText(BRAND.posterFooter, W / 2, H - 64);
 
-  // Trigger download
   const dataUrl = canvas.toDataURL('image/png');
-  const a = document.createElement('a');
-  a.href = dataUrl;
-  a.download = `${BRAND.shortName}-${result.fullCode}-${species.chineseName}.png`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  return {
+    dataUrl,
+    filename: `${BRAND.shortName}-${result.fullCode}-${species.chineseName}.png`,
+  };
+}
+
+export async function downloadResultPoster(result: QuizResult): Promise<PosterAsset> {
+  const asset = await renderResultPoster(result);
+  triggerPosterDownload(asset);
+  return asset;
 }

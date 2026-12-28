@@ -1,0 +1,1082 @@
+{
+  "meta": {
+    "title": "自然界羊亚科两阶段自适应人格题库（WBTI MST-100 / 30-Item Adaptive Inventory）",
+    "version": "2.1.0",
+    "theoreticalBasis": "Five-Factor Model / Big Five (Goldberg 1999 IPIP; Soto & John 2017 BFI-2-S 30-Item Standard) × Multistage Adaptive Testing (MST) × Caprinae Behavioral Ecology",
+    "totalPoolSize": 100,
+    "testLength": 30,
+    "stage1Length": 15,
+    "stage2Length": 15,
+    "scale": [
+      {
+        "value": 1,
+        "label": "非常不符合"
+      },
+      {
+        "value": 2,
+        "label": "比较不符合"
+      },
+      {
+        "value": 3,
+        "label": "一般 / 中立"
+      },
+      {
+        "value": 4,
+        "label": "比较符合"
+      },
+      {
+        "value": 5,
+        "label": "非常符合"
+      }
+    ],
+    "branchThresholds": {
+      "highGt": 0.625,
+      "lowLt": 0.375
+    },
+    "ethicsDisclaimer": "本测试采用两阶段科学自适应出题（MST，对标 BFI-2-S 30 题标准）：从 100 题大五行为校准池中先抽取 15 题完成初步画像，再依据你各维度的实时倾向动态匹配 15 题互补深度追问（含临界高区分度加权题，且每维严格满足 3 正 3 反平衡），总题数恒为 30 题。结果基于公有领域大五人格理论框架与野生羊亚科行为生态学隐喻构建，仅供自我探索与野生动物保护科普参考，不构成任何临床心理评估、医学诊断或职业选拔依据。"
+  },
+  "dimensions": [
+    {
+      "key": "E",
+      "bigFive": "Extraversion (外向性)",
+      "highCode": "H",
+      "highName": "聚群型 (Herd)",
+      "lowCode": "L",
+      "lowName": "独行型 (Lone)"
+    },
+    {
+      "key": "O",
+      "bigFive": "Openness to Experience (开放性)",
+      "highCode": "Q",
+      "highName": "探索型 (Quest)",
+      "lowCode": "R",
+      "lowName": "守土型 (Rooted)"
+    },
+    {
+      "key": "A",
+      "bigFive": "Agreeableness (宜人性)",
+      "highCode": "M",
+      "highName": "温润协作型 (Mild)",
+      "lowCode": "K",
+      "lowName": "锋芒果断型 (Keen)"
+    },
+    {
+      "key": "C",
+      "bigFive": "Conscientiousness (尽责性)",
+      "highCode": "D",
+      "highName": "笃律秩序型 (Disciplined)",
+      "lowCode": "F",
+      "lowName": "灵动应变型 (Flexible)"
+    },
+    {
+      "key": "N",
+      "bigFive": "Neuroticism / Emotional Sensitivity (情绪敏锐度·副维)",
+      "highCode": "A",
+      "highName": "警觉哨兵 (-A Alert)",
+      "lowCode": "C",
+      "lowName": "沉稳山脊 (-C Calm)"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "社交活力",
+      "reverse": false,
+      "weight": 1,
+      "text": "在热闹的聚会或多人场合里，我通常能很快打开话题并享受现场气氛。"
+    },
+    {
+      "id": 2,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "社交活力",
+      "reverse": true,
+      "weight": 1,
+      "text": "连续参加几场多人社交后，我需要一段安静独处的时间来恢复精力。"
+    },
+    {
+      "id": 3,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "表达主动性",
+      "reverse": false,
+      "weight": 1,
+      "text": "小组讨论陷入冷场时，我往往会主动开口抛出一个新思路来破冰。"
+    },
+    {
+      "id": 4,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "表达主动性",
+      "reverse": true,
+      "weight": 1,
+      "text": "在多人会议里，我更习惯先安静倾听，等想法完全成熟后再发言。"
+    },
+    {
+      "id": 5,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "群体能量",
+      "reverse": false,
+      "weight": 1,
+      "text": "周末有空时，我更倾向于约朋友出门活动，而不是独自待在家里。"
+    },
+    {
+      "id": 6,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "群体能量",
+      "reverse": true,
+      "weight": 1,
+      "text": "一个人安静地散步、看书或做自己的事，对我来说是最自在的放松方式。"
+    },
+    {
+      "id": 7,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "互动边界",
+      "reverse": false,
+      "weight": 1,
+      "text": "遇到刚认识的新朋友，我很容易自然地聊起彼此的近况和兴趣。"
+    },
+    {
+      "id": 8,
+      "dimension": "E",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "互动边界",
+      "reverse": true,
+      "weight": 1,
+      "text": "比起泛泛之交的大圈子，我更看重两三位能深度交流的熟人。"
+    },
+    {
+      "id": 9,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "社交活力",
+      "reverse": false,
+      "weight": 1,
+      "text": "到了一个完全陌生的环境，我通常会很快主动和周围的人打成一片。"
+    },
+    {
+      "id": 10,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "群体能量",
+      "reverse": false,
+      "weight": 1,
+      "text": "如果一整天几乎没和任何人面对面聊天，我会觉得这一天少了点烟火气。"
+    },
+    {
+      "id": 11,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "表达主动性",
+      "reverse": true,
+      "weight": 1,
+      "text": "即使在熟悉的朋友圈里，我也更愿意做气氛的配角而非全场焦点。"
+    },
+    {
+      "id": 12,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "互动边界",
+      "reverse": true,
+      "weight": 1,
+      "text": "哪怕聚会玩得很开心，我也会在精力耗尽前默默提前离场。"
+    },
+    {
+      "id": 13,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "群体能量",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "长假第一天如果完全没有安排，我会优先联系朋友组局而不是自己独处。"
+    },
+    {
+      "id": 14,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "表达主动性",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "完成一项很棒的成果时，我的第一反应是立刻找人分享这份喜悦。"
+    },
+    {
+      "id": 15,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "社交活力",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "如果能自己独立把一件事做完，我通常不会特地拉一个讨论群来推进。"
+    },
+    {
+      "id": 16,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "互动边界",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "旅行途中，我更享受自己慢慢逛景点，而不是随时结伴拼团聊天。"
+    },
+    {
+      "id": 17,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "互动边界",
+      "reverse": true,
+      "weight": 1,
+      "text": "收到临时起意的多人聚餐邀请时，我通常会本能地想找个理由婉拒。"
+    },
+    {
+      "id": 18,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "群体能量",
+      "reverse": true,
+      "weight": 1,
+      "text": "对我来说，把手机调成静音独自沉浸在爱好里，比出门社交更解压。"
+    },
+    {
+      "id": 19,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "表达主动性",
+      "reverse": false,
+      "weight": 1,
+      "text": "聊到我真正热爱的领域时，我在多人面前也能滔滔不绝地分享观点。"
+    },
+    {
+      "id": 20,
+      "dimension": "E",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "社交活力",
+      "reverse": false,
+      "weight": 1,
+      "text": "偶尔参加一次高质量的主题沙龙，也能让我感受到不错的社交能量。"
+    },
+    {
+      "id": 21,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "求知好奇",
+      "reverse": false,
+      "weight": 1,
+      "text": "遇到从未接触过的冷门领域时，我常常忍不住点进去深挖背后的原理。"
+    },
+    {
+      "id": 22,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "求知好奇",
+      "reverse": true,
+      "weight": 1,
+      "text": "比起探讨抽象遥远的概念，我更愿意把时间花在眼下用得上的实用技能上。"
+    },
+    {
+      "id": 23,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "审美与想象",
+      "reverse": false,
+      "weight": 1,
+      "text": "看到一幅风格怪诞的画或一部叙事跳脱的电影，我容易被它的脑洞吸引。"
+    },
+    {
+      "id": 24,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "审美与想象",
+      "reverse": true,
+      "weight": 1,
+      "text": "在挑选书籍或影视作品时，我更偏好情节清晰、贴近现实生活的题材。"
+    },
+    {
+      "id": 25,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "创新探索",
+      "reverse": false,
+      "weight": 1,
+      "text": "即便现有流程已经能正常运转，我也总想试着换一种更新颖的做法。"
+    },
+    {
+      "id": 26,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "创新探索",
+      "reverse": true,
+      "weight": 1,
+      "text": "如果一套成熟的方法一直稳定可靠，我不会轻易为了求新去推翻它。"
+    },
+    {
+      "id": 27,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "经验延续",
+      "reverse": false,
+      "weight": 1,
+      "text": "外出吃饭时，我更喜欢点菜单上没试过的新奇搭配，哪怕可能踩雷。"
+    },
+    {
+      "id": 28,
+      "dimension": "O",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "经验延续",
+      "reverse": true,
+      "weight": 1,
+      "text": "去常去的餐厅时，我大多会点那几道经过验证、肯定合口味的招牌菜。"
+    },
+    {
+      "id": 29,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "求知好奇",
+      "reverse": false,
+      "weight": 1,
+      "text": "我经常把两个毫不相干的领域联系在一起，从中冒出有趣的点子。"
+    },
+    {
+      "id": 30,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "审美与想象",
+      "reverse": false,
+      "weight": 1,
+      "text": "旅行时，我更向往人迹罕至的小众路线，而不是打卡成熟的经典景点。"
+    },
+    {
+      "id": 31,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "经验延续",
+      "reverse": true,
+      "weight": 1,
+      "text": "在需要快速交付结果的任务里，我还是会优先采用最稳妥的常规方案。"
+    },
+    {
+      "id": 32,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "创新探索",
+      "reverse": true,
+      "weight": 1,
+      "text": "如果一个新点子缺乏可落地的现实路径，我很快就会对它失去兴趣。"
+    },
+    {
+      "id": 33,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "创新探索",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "面对全新工具或工作方式，我通常愿意成为第一批尝鲜的人，而不是等口碑稳定再换。"
+    },
+    {
+      "id": 34,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "求知好奇",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "闲聊时，如果有人抛出一个天马行空的假设问题，我会兴致勃勃地顺着推演下去。"
+    },
+    {
+      "id": 35,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "经验延续",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "决定一件重要事项时，前人积累的成熟经验比新奇大胆的设想更能说服我。"
+    },
+    {
+      "id": 36,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "审美与想象",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "挑选日常用品时，我更看重经久耐用的实用功能，而不是独特前卫的设计感。"
+    },
+    {
+      "id": 37,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "经验延续",
+      "reverse": true,
+      "weight": 1,
+      "text": "保持熟悉且可预期的生活节奏，能让我感到踏实和高效。"
+    },
+    {
+      "id": 38,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "求知好奇",
+      "reverse": true,
+      "weight": 1,
+      "text": "面对没有标准答案的哲学思辨，我通常觉得不如解决一个具体问题有意义。"
+    },
+    {
+      "id": 39,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "创新探索",
+      "reverse": false,
+      "weight": 1,
+      "text": "只要新方法能明显提升效率，我也乐于花时间学习并取代旧习惯。"
+    },
+    {
+      "id": 40,
+      "dimension": "O",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "审美与想象",
+      "reverse": false,
+      "weight": 1,
+      "text": "偶尔接触一种完全不同的地域文化或风俗，也会让我觉得挺有意思。"
+    },
+    {
+      "id": 41,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "共情体察",
+      "reverse": false,
+      "weight": 1,
+      "text": "朋友向我倾诉烦恼时，我会先照顾对方的情绪感受，而不是急着分析对错。"
+    },
+    {
+      "id": 42,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "共情体察",
+      "reverse": true,
+      "weight": 1,
+      "text": "朋友遇到难题求助时，我更习惯直接帮对方拆解症结、给出务实方案。"
+    },
+    {
+      "id": 43,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "温和尊重",
+      "reverse": false,
+      "weight": 1,
+      "text": "需要指出别人的方案漏洞时，我会刻意选用委婉的说法来保全对方颜面。"
+    },
+    {
+      "id": 44,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "温和尊重",
+      "reverse": true,
+      "weight": 1,
+      "text": "发现方案有明显硬伤时，我觉得直截了当地点出来比绕弯子更负责任。"
+    },
+    {
+      "id": 45,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "信任合作",
+      "reverse": false,
+      "weight": 1,
+      "text": "刚和陌生人合作时，我通常会先默认对方是善意且靠谱的。"
+    },
+    {
+      "id": 46,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "信任合作",
+      "reverse": true,
+      "weight": 1,
+      "text": "在还不了解新合作伙伴的底细前，我会先把权责边界和底线谈清楚。"
+    },
+    {
+      "id": 47,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "直率博弈",
+      "reverse": false,
+      "weight": 1,
+      "text": "团队意见僵持不下时，我常愿意主动退让一步，先促成大家达成共识。"
+    },
+    {
+      "id": 48,
+      "dimension": "A",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "直率博弈",
+      "reverse": true,
+      "weight": 1,
+      "text": "只要我确信自己的判断站得住脚，即便全场反对我也会坚持据理力争。"
+    },
+    {
+      "id": 49,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "温和尊重",
+      "reverse": false,
+      "weight": 1,
+      "text": "就算对方态度有些生硬，我通常也会试着站在对方的处境去理解原因。"
+    },
+    {
+      "id": 50,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "共情体察",
+      "reverse": false,
+      "weight": 1,
+      "text": "在集体活动里，我很容易注意到被冷落在一旁的人，并顺手把对方拉进话题。"
+    },
+    {
+      "id": 51,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "直率博弈",
+      "reverse": true,
+      "weight": 1,
+      "text": "涉及自身核心利益被侵犯时，我会毫不犹豫地亮明底线并拒绝妥协。"
+    },
+    {
+      "id": 52,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "信任合作",
+      "reverse": true,
+      "weight": 1,
+      "text": "在谈判或资源分配中，我认为适度的竞争心态能帮团队争取更好条件。"
+    },
+    {
+      "id": 53,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "直率博弈",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "如果一个更优的方案会让某位队友很难堪，我宁可先折中调整以维护团队和谐。"
+    },
+    {
+      "id": 54,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "温和尊重",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "与人产生分歧时，我更在意先把关系稳住，事情的输赢可以往后放一放。"
+    },
+    {
+      "id": 55,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "共情体察",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "在工作评审中，我觉得把真实问题摊开来讲清楚，比维持表面一团和气更重要。"
+    },
+    {
+      "id": 56,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "信任合作",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "面对不合理的额外请求，我能干脆利落地直接拒绝，不太会因此感到内疚。"
+    },
+    {
+      "id": 57,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "直率博弈",
+      "reverse": true,
+      "weight": 1,
+      "text": "我很享受棋逢对手的理性辩论，交锋越直接越能碰撞出好想法。"
+    },
+    {
+      "id": 58,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "信任合作",
+      "reverse": true,
+      "weight": 1,
+      "text": "相比口头承诺，我更信赖白纸黑字的规则和可验证的实际行动。"
+    },
+    {
+      "id": 59,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "共情体察",
+      "reverse": false,
+      "weight": 1,
+      "text": "看到真正需要帮助的弱势对象时，我也会在力所能及的范围内伸出援手。"
+    },
+    {
+      "id": 60,
+      "dimension": "A",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "温和尊重",
+      "reverse": false,
+      "weight": 1,
+      "text": "在私下和亲近的人相处时，我也会特意放柔语气照顾对方的心情。"
+    },
+    {
+      "id": 61,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "条理规划",
+      "reverse": false,
+      "weight": 1,
+      "text": "动身去旅行前，我习惯提前把交通、住宿和每日大致行程整理成清晰清单。"
+    },
+    {
+      "id": 62,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "条理规划",
+      "reverse": true,
+      "weight": 1,
+      "text": "出门旅行时，我更喜欢只定好大方向，到了当地再随心探索和调整。"
+    },
+    {
+      "id": 63,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "执行恒心",
+      "reverse": false,
+      "weight": 1,
+      "text": "接到一项周期较长的任务时，我会按天拆分进度，稳扎稳打提前推进。"
+    },
+    {
+      "id": 64,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "执行恒心",
+      "reverse": true,
+      "weight": 1,
+      "text": "我往往在灵感涌现或时间节点临近时，能爆发出最高效的专注力。"
+    },
+    {
+      "id": 65,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "规则契约",
+      "reverse": false,
+      "weight": 1,
+      "text": "一旦给自己定下作息或打卡目标，我会严格按计划执行，尽量不破例。"
+    },
+    {
+      "id": 66,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "规则契约",
+      "reverse": true,
+      "weight": 1,
+      "text": "我把计划看作参考草图，只要实际情况变了，随时改道对我来说很自然。"
+    },
+    {
+      "id": 67,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "弹性节奏",
+      "reverse": false,
+      "weight": 1,
+      "text": "我的常用物品和电子文件通常都有固定分类位置，用完会顺手归位。"
+    },
+    {
+      "id": 68,
+      "dimension": "C",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "弹性节奏",
+      "reverse": true,
+      "weight": 1,
+      "text": "只要自己知道东西大概在哪儿，我不太在意桌面或文件夹是否一尘不染。"
+    },
+    {
+      "id": 69,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "条理规划",
+      "reverse": false,
+      "weight": 1,
+      "text": "每天开始工作或学习前，列出待办事项并逐条勾选会让我特别安心。"
+    },
+    {
+      "id": 70,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "规则契约",
+      "reverse": false,
+      "weight": 1,
+      "text": "交付成果前，我会反复核对细节格式，确保没有疏漏才放心交出去。"
+    },
+    {
+      "id": 71,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "弹性节奏",
+      "reverse": true,
+      "weight": 1,
+      "text": "如果计划中途冒出一个更有价值的突发机会，我也愿意临时打乱原定日程。"
+    },
+    {
+      "id": 72,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "执行恒心",
+      "reverse": true,
+      "weight": 1,
+      "text": "偶尔完全放下日程表、随性度过一个没有目标的下午，也能让我充电。"
+    },
+    {
+      "id": 73,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "条理规划",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "面对一个复杂的开放任务，我更倾向先把步骤排清楚再动手，而不是边做边摸索。"
+    },
+    {
+      "id": 74,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "执行恒心",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "我更习惯把一件事彻底收尾闭环后，再开启下一个感兴趣的新坑。"
+    },
+    {
+      "id": 75,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "弹性节奏",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "日程排得太满太死板会让我觉得束缚，我需要留出大片可自由调配的弹性空档。"
+    },
+    {
+      "id": 76,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "规则契约",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "在多任务并行时，我更喜欢跟着当下的状态和兴致灵活切换，而不是死守顺序。"
+    },
+    {
+      "id": 77,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "弹性节奏",
+      "reverse": true,
+      "weight": 1,
+      "text": "面对突如其来的计划变动，我几乎不需要适应期就能顺势切换新打法。"
+    },
+    {
+      "id": 78,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "执行恒心",
+      "reverse": true,
+      "weight": 1,
+      "text": "比起按部就班地执行固定流程，即兴发挥和现场应变更能激发我的好状态。"
+    },
+    {
+      "id": 79,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "规则契约",
+      "reverse": false,
+      "weight": 1,
+      "text": "涉及关乎他人的重要承诺时，我依然会严格守时并把分内之事落实到位。"
+    },
+    {
+      "id": 80,
+      "dimension": "C",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "条理规划",
+      "reverse": false,
+      "weight": 1,
+      "text": "遇到特别大型的关键项目，我也会主动搭一个简明的里程碑框架来托底。"
+    },
+    {
+      "id": 81,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "风险预判",
+      "reverse": false,
+      "weight": 1,
+      "text": "重要事情正式开始前，我常常会提前把可能出错的环节在脑海里推演好几遍。"
+    },
+    {
+      "id": 82,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "风险预判",
+      "reverse": true,
+      "weight": 1,
+      "text": "面对尚未尘埃落定的未知结果，我通常能放平心态，等结果出来再说。"
+    },
+    {
+      "id": 83,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "情绪共鸣",
+      "reverse": false,
+      "weight": 1,
+      "text": "对方回复消息的语气稍有变冷，我很容易敏锐察觉并琢磨是不是哪里出了问题。"
+    },
+    {
+      "id": 84,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "情绪共鸣",
+      "reverse": true,
+      "weight": 1,
+      "text": "别人的情绪波动或冷淡态度，通常不太容易牵动我自己的内心节奏。"
+    },
+    {
+      "id": 85,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "压力张力",
+      "reverse": false,
+      "weight": 1,
+      "text": "当多项紧急事务同时压过来时，我会明显感到神经紧绷、弦拉得很满。"
+    },
+    {
+      "id": 86,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "压力张力",
+      "reverse": true,
+      "weight": 1,
+      "text": "即便在高压紧急的突发状况下，我的情绪起伏依然很小，能保持冷静运转。"
+    },
+    {
+      "id": 87,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "复原缓冲",
+      "reverse": false,
+      "weight": 1,
+      "text": "经历一次不太愉快的插曲后，我往往需要反复复盘一阵子才能彻底翻篇。"
+    },
+    {
+      "id": 88,
+      "dimension": "N",
+      "stage": "routing",
+      "branch": "core",
+      "facet": "复原缓冲",
+      "reverse": true,
+      "weight": 1,
+      "text": "遇到糟心的小意外时，我通常很快就能把它抛到脑后，不影响接下来的心情。"
+    },
+    {
+      "id": 89,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "风险预判",
+      "reverse": false,
+      "weight": 1,
+      "text": "只要关键环节还留有不确定性，我很难在心里真正松一口气。"
+    },
+    {
+      "id": 90,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "复原缓冲",
+      "reverse": false,
+      "weight": 1,
+      "text": "夜深人静时，白天说错的一句话或一个小失误偶尔还会跳出来让我回想。"
+    },
+    {
+      "id": 91,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "压力张力",
+      "reverse": true,
+      "weight": 1,
+      "text": "一旦把担忧拆解成具体的备选预案，我的紧张感就能很快降下来。"
+    },
+    {
+      "id": 92,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "high",
+      "facet": "情绪共鸣",
+      "reverse": true,
+      "weight": 1,
+      "text": "只要身处熟悉且信任的环境里，我的情绪基线其实可以非常平稳。"
+    },
+    {
+      "id": 93,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "风险预判",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "收到一封措辞严肃但没说明原因的邀约消息时，我的第一反应是排查哪里出了岔子。"
+    },
+    {
+      "id": 94,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "情绪共鸣",
+      "reverse": false,
+      "weight": 1.25,
+      "text": "在公开场合被临时点名评价或质疑时，我的心率会明显加快并持续在意好一会儿。"
+    },
+    {
+      "id": 95,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "复原缓冲",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "只要自己已经尽了力，即使最后结果不尽如人意，我也能很坦然地迅速接受。"
+    },
+    {
+      "id": 96,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "mid",
+      "facet": "压力张力",
+      "reverse": true,
+      "weight": 1.25,
+      "text": "面对悬而未决的长期变动，我大多能维持日常睡眠和好心情，很少反复内耗。"
+    },
+    {
+      "id": 97,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "压力张力",
+      "reverse": true,
+      "weight": 1,
+      "text": "身边的朋友常觉得我心态特别稳，天大的事到了我这儿也能先缓口气再处理。"
+    },
+    {
+      "id": 98,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "复原缓冲",
+      "reverse": true,
+      "weight": 1,
+      "text": "就算某天遇到了连续不顺心的事，睡一觉起来我基本就能满血重启。"
+    },
+    {
+      "id": 99,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "风险预判",
+      "reverse": false,
+      "weight": 1,
+      "text": "面对关乎切身重大利益的转折点，我还是会提起十二分警惕反复核查风险。"
+    },
+    {
+      "id": 100,
+      "dimension": "N",
+      "stage": "adaptive",
+      "branch": "low",
+      "facet": "情绪共鸣",
+      "reverse": false,
+      "weight": 1,
+      "text": "听到最亲近的人遭遇挫折时，我心里也会实实在在地替对方揪紧一阵子。"
+    }
+  ]
+}

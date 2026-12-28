@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Sparkles, Keyboard } from 'lucide-react';
+import type { AdaptiveQuizItem } from '../types';
 import {
-  DIM_SHORT_LABELS,
-  questionnaire,
+  STAGE1_LENGTH,
+  TOTAL_QUESTIONS,
+  adaptiveBank,
 } from '../utils/scoring';
 
 interface QuizViewProps {
+  items: AdaptiveQuizItem[];
   answers: Record<number, number>;
   currentIndex: number;
+  stage2Notice: string | null;
   onSelectAnswer: (itemId: number, value: number) => void;
-  onChangeIndex: (index: number) => void;
-  onSubmit: () => void;
-  onQuickPreview: () => void;
+  onChangeIndex: (index: number, overrideAnswers?: Record<number, number>) => void;
+  onSubmit: (overrideAnswers?: Record<number, number>) => void;
 }
 
 const SCALE_TONES = [
@@ -23,21 +26,25 @@ const SCALE_TONES = [
 ];
 
 export function QuizView({
+  items,
   answers,
   currentIndex,
+  stage2Notice,
   onSelectAnswer,
   onChangeIndex,
   onSubmit,
-  onQuickPreview,
 }: QuizViewProps) {
-  const items = questionnaire.items;
-  const total = items.length;
+  const total = TOTAL_QUESTIONS;
   const item = items[currentIndex];
-  const answeredCount = Object.keys(answers).length;
   const progressPct = Math.round(((currentIndex + 1) / total) * 100);
-  const dimInfo = DIM_SHORT_LABELS[item.dimension];
-  const currentValue = answers[item.id];
-  const allAnswered = answeredCount === total;
+  const currentValue = item ? answers[item.id] : undefined;
+  const isStage2 = currentIndex >= STAGE1_LENGTH;
+  const stageLabel = isStage2
+    ? '第 2 阶段 · 深度追问'
+    : '第 1 阶段 · 初步画像';
+
+  const answeredInActive = items.filter((it) => answers[it.id] !== undefined).length;
+  const allAnswered = items.length === total && answeredInActive === total;
 
   const timerRef = useRef<number | null>(null);
   const [justSelected, setJustSelected] = useState<number | null>(null);
@@ -48,20 +55,24 @@ export function QuizView({
     };
   }, []);
 
+  if (!item) return null;
+
   const handleChoose = (val: number) => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
+    const nextAnswers = { ...answers, [item.id]: val };
     onSelectAnswer(item.id, val);
     setJustSelected(val);
 
     const willCompleteAll =
-      answeredCount + (answers[item.id] === undefined ? 1 : 0) === total;
+      items.length === total &&
+      items.every((it) => nextAnswers[it.id] !== undefined);
 
     timerRef.current = window.setTimeout(() => {
       setJustSelected(null);
       if (currentIndex < total - 1) {
-        onChangeIndex(currentIndex + 1);
+        onChangeIndex(currentIndex + 1, nextAnswers);
       } else if (willCompleteAll) {
-        onSubmit();
+        onSubmit(nextAnswers);
       }
     }, 180);
   };
@@ -90,8 +101,8 @@ export function QuizView({
   });
 
   return (
-    <main className="max-w-2xl mx-auto px-4 pt-6 sm:pt-10 pb-14">
-      {/* Progress Card */}
+    <main className="w-full max-w-2xl mx-auto px-3 sm:px-4 pt-5 sm:pt-10 pb-[max(3.5rem,env(safe-area-inset-bottom))] overflow-x-hidden">
+      {/* Progress Card (Neutral Stage Label — No Dimension Leakage) */}
       <div className="mb-4">
         <div className="flex items-center justify-between text-xs sm:text-sm mb-2">
           <div className="flex items-center gap-2">
@@ -99,7 +110,7 @@ export function QuizView({
               {currentIndex + 1} / {total}
             </span>
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-alpine-soft text-alpine-forest border border-alpine-line/80">
-              {dimInfo.title} · {dimInfo.high} ↔ {dimInfo.low}
+              {stageLabel}
             </span>
           </div>
           <span className="text-alpine-muted tabular-nums font-medium">
@@ -115,14 +126,22 @@ export function QuizView({
         </div>
       </div>
 
+      {/* Subtle Stage 2 Transition Micro-Notice */}
+      {isStage2 && stage2Notice && currentIndex === STAGE1_LENGTH && (
+        <div className="mb-3.5 px-3.5 py-2 rounded-2xl bg-alpine-soft/80 border border-alpine-line/90 text-xs text-alpine-forest flex items-center gap-2 animate-fade-slide">
+          <Sparkles className="w-3.5 h-3.5 shrink-0 text-alpine-sage" />
+          <span>{stage2Notice}</span>
+        </div>
+      )}
+
       {/* Main Question Card */}
       <section
-        key={item.id}
-        className="bg-white border border-alpine-line rounded-[24px] shadow-card p-6 sm:p-9 animate-fade-slide"
+        key={`${currentIndex}-${item.id}`}
+        className="bg-white border border-alpine-line rounded-[22px] sm:rounded-[24px] shadow-card p-4 sm:p-9 animate-fade-slide"
       >
         <div className="flex items-center justify-between mb-4">
           <span className="text-xs font-bold tracking-wider uppercase text-alpine-sage">
-            Question {String(item.id).padStart(2, '0')}
+            Question {String(currentIndex + 1).padStart(2, '0')}
           </span>
           {currentValue !== undefined && (
             <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
@@ -132,12 +151,12 @@ export function QuizView({
           )}
         </div>
 
-        <h1 className="text-xl sm:text-2xl font-bold leading-relaxed text-alpine-ink min-h-[4.2rem] sm:min-h-[4.8rem]">
+        <h1 className="text-lg sm:text-2xl font-bold leading-relaxed text-alpine-ink min-h-[4.2rem] sm:min-h-[4.8rem] break-words">
           {item.text}
         </h1>
 
         <div className="mt-6 space-y-2.5" role="radiogroup" aria-label={item.text}>
-          {questionnaire.meta.scale.map((opt, idx) => {
+          {adaptiveBank.meta.scale.map((opt, idx) => {
             const isSelected = currentValue === opt.value || justSelected === opt.value;
             return (
               <button
@@ -146,9 +165,9 @@ export function QuizView({
                 role="radio"
                 aria-checked={isSelected}
                 onClick={() => handleChoose(opt.value)}
-                className={`w-full flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border text-left transition-all duration-150 ${
+                className={`w-full min-h-[48px] flex items-center justify-between px-3.5 sm:px-5 py-3 sm:py-4 rounded-2xl border text-left transition-all duration-150 ${
                   isSelected
-                    ? 'bg-alpine-forest text-white border-alpine-forest shadow-md scale-[1.01]'
+                    ? 'bg-alpine-forest text-white border-alpine-forest shadow-md'
                     : `bg-white text-alpine-ink border-alpine-line ${SCALE_TONES[idx]}`
                 }`}
               >
@@ -184,7 +203,7 @@ export function QuizView({
             type="button"
             disabled={currentIndex === 0}
             onClick={() => onChangeIndex(currentIndex - 1)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-alpine-forest bg-alpine-soft/80 hover:bg-alpine-soft disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-3.5 py-2 rounded-xl text-sm font-semibold text-alpine-forest bg-alpine-soft/80 hover:bg-alpine-soft disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>上一题</span>
@@ -193,31 +212,24 @@ export function QuizView({
           {allAnswered ? (
             <button
               type="button"
-              onClick={onSubmit}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-alpine-forest hover:bg-alpine-forest-dark shadow-md transition-all"
+              onClick={() => onSubmit()}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-alpine-forest hover:bg-alpine-forest-dark shadow-md transition-all"
             >
               <Sparkles className="w-4 h-4" />
               <span>揭晓我的野生羊报告</span>
             </button>
           ) : (
-            <div className="flex items-center gap-1.5 text-xs text-alpine-muted">
-              <Keyboard className="w-3.5 h-3.5 hidden sm:block" />
+            <div className="hidden sm:inline-flex items-center gap-1.5 text-xs text-alpine-muted">
+              <Keyboard className="w-3.5 h-3.5" />
               <span>按键盘 1–5 快捷作答 · Backspace 返回</span>
             </div>
           )}
         </div>
       </section>
 
-      {/* Subtle footer + hidden-in-plain-sight quick preview button */}
-      <footer className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-alpine-muted/80 px-1">
-        <span>按直觉作答即可，没有对错，约 2–3 分钟完成。</span>
-        <button
-          type="button"
-          onClick={onQuickPreview}
-          className="text-alpine-muted/70 hover:text-alpine-forest underline decoration-dotted underline-offset-4 transition-colors"
-        >
-          快速预览随机结果
-        </button>
+      {/* Clean Footer */}
+      <footer className="mt-6 text-center text-xs text-alpine-muted/80 px-1">
+        <span>按直觉作答即可，没有对错，约 1.5–2 分钟完成。</span>
       </footer>
     </main>
   );
