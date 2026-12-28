@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "title": "自然界羊亚科人格量表（Caprinae Big-Five 40-Item Inventory）",
+    "version": "1.0.0",
+    "theoreticalBasis": "Five-Factor Model / Big Five (Goldberg 1999 IPIP public domain structure; Soto & John 2017 BFI-2) × Caprinae Behavioral Ecology (Réale et al. 2000, 2007)",
+    "scale": [
+      {
+        "value": 1,
+        "label": "非常不符合"
+      },
+      {
+        "value": 2,
+        "label": "比较不符合"
+      },
+      {
+        "value": 3,
+        "label": "一般 / 中立"
+      },
+      {
+        "value": 4,
+        "label": "比较符合"
+      },
+      {
+        "value": 5,
+        "label": "非常符合"
+      }
+    ],
+    "scoringRules": {
+      "reverseFormula": "effective_score = 6 - raw_score",
+      "dimensionRange": {
+        "min": 8,
+        "max": 40,
+        "midpoint": 24
+      },
+      "percentageFormula": "pct = Math.round(((sum - 8) / 32) * 100)",
+      "highThreshold": "sum > 24 => poleHigh",
+      "lowThreshold": "sum < 24 => poleLow",
+      "tieBreaker": "When sum === 24 (exact midpoint), compare sum of the 2 pre-designated anchor items (1 forward + 1 reverse, midpoint 6): >6 => poleHigh, <6 => poleLow; if still equal to 6, default to poleHigh and attach a '边界双倾向' badge in the UI while always displaying continuous percentage bars."
+    },
+    "ethicsDisclaimer": "本测试基于公有领域大五人格（Big Five / IPIP）行为倾向模型与动物行为生态学隐喻设计，仅供自我探索与趣味科普参考，不构成任何临床心理评估、医学诊断或职业选拔依据。"
+  },
+  "dimensions": [
+    {
+      "key": "E",
+      "bigFive": "Extraversion (外向性)",
+      "highCode": "H",
+      "highName": "聚群型 (Herd)",
+      "lowCode": "L",
+      "lowName": "独行型 (Lone)"
+    },
+    {
+      "key": "O",
+      "bigFive": "Openness to Experience (开放性)",
+      "highCode": "Q",
+      "highName": "探索型 (Quest)",
+      "lowCode": "R",
+      "lowName": "守土型 (Rooted)"
+    },
+    {
+      "key": "A",
+      "bigFive": "Agreeableness (宜人性)",
+      "highCode": "M",
+      "highName": "温润协作型 (Mild)",
+      "lowCode": "K",
+      "lowName": "锋芒果断型 (Keen)"
+    },
+    {
+      "key": "C",
+      "bigFive": "Conscientiousness (尽责性)",
+      "highCode": "D",
+      "highName": "笃律秩序型 (Disciplined)",
+      "lowCode": "F",
+      "lowName": "灵动应变型 (Flexible)"
+    },
+    {
+      "key": "N",
+      "bigFive": "Neuroticism / Negative Emotionality (情绪敏锐度·副维)",
+      "highCode": "A",
+      "highName": "警觉哨兵 (-A Alert)",
+      "lowCode": "C",
+      "lowName": "沉稳山脊 (-C Calm)"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": false,
+      "anchor": true,
+      "text": "在聚会或陌生群体中，我通常会主动开启话题、带动气氛。"
+    },
+    {
+      "id": 2,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": false,
+      "anchor": true,
+      "text": "遇到从未走过的路或陌生领域时，我第一反应是兴奋而不是排斥。"
+    },
+    {
+      "id": 3,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": false,
+      "anchor": true,
+      "text": "做决定时，我会很自然地照顾周围人的感受，避免让谁难堪。"
+    },
+    {
+      "id": 4,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": false,
+      "anchor": true,
+      "text": "面对重要任务，我会提前列好步骤并按节点稳步推进。"
+    },
+    {
+      "id": 5,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": false,
+      "anchor": true,
+      "text": "当事情出现突发变数时，我脑海里很快就会浮现各种最坏的可能。"
+    },
+    {
+      "id": 6,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": true,
+      "text": "连续参加好几个社交活动后，我迫切需要一个人彻底静一静才能回血。"
+    },
+    {
+      "id": 7,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": true,
+      "text": "比起天马行空的抽象构想，我更信赖经过反复验证的成熟方法。"
+    },
+    {
+      "id": 8,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": true,
+      "text": "如果对方的观点有明显逻辑漏洞，我会直接指出来，哪怕气氛会变冷。"
+    },
+    {
+      "id": 9,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": true,
+      "text": "我更喜欢留足弹性空间，到了现场再随机应变，而不是把日程排满。"
+    },
+    {
+      "id": 10,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": true,
+      "text": "即使身处高压或混乱局面，我的情绪通常也能保持平稳不慌。"
+    },
+    {
+      "id": 11,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": false,
+      "text": "和一群志同道合的人一起做事，总比独自闷头干活更有干劲。"
+    },
+    {
+      "id": 12,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": false,
+      "text": "我经常把看似不相关的想法拼接在一起，琢磨出新的玩法或视角。"
+    },
+    {
+      "id": 13,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": false,
+      "text": "当团队里出现分歧时，我更倾向于寻找折中方案，让大家都能接受。"
+    },
+    {
+      "id": 14,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": false,
+      "text": "答应别人的事，就算过程再繁琐，我也会尽量按时、按标准交差。"
+    },
+    {
+      "id": 15,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": false,
+      "text": "别人一句不经意的评价或语气变化，有时会让我反复琢磨很久。"
+    },
+    {
+      "id": 16,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": true,
+      "anchor": true,
+      "text": "在人多的场合，我更习惯待在边缘安静观察，而不是成为焦点。"
+    },
+    {
+      "id": 17,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": true,
+      "anchor": true,
+      "text": "日常生活中，我更偏爱熟悉且可预期的环境，不太喜欢频繁折腾变化。"
+    },
+    {
+      "id": 18,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": true,
+      "anchor": true,
+      "text": "在竞争资源或争取权益时，我不会为了维持表面和气而轻易退让。"
+    },
+    {
+      "id": 19,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": true,
+      "anchor": true,
+      "text": "我的桌面、文件或日常作息经常带点随性，并不执着于井井有条。"
+    },
+    {
+      "id": 20,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": true,
+      "anchor": true,
+      "text": "遇到挫折或犯错后，我通常能很快翻篇，很少陷入持续自责。"
+    },
+    {
+      "id": 21,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": false,
+      "text": "我很享受热闹的氛围，人声鼎沸反而会让我觉得精力充沛。"
+    },
+    {
+      "id": 22,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": false,
+      "text": "我对冷门知识、异域文化或新奇的艺术风格怀有强烈好奇心。"
+    },
+    {
+      "id": 23,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": false,
+      "text": "别人向我倾诉烦恼时，我很容易感同身受，并愿意花时间安抚对方。"
+    },
+    {
+      "id": 24,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": false,
+      "text": "我习惯把要做的事情分出轻重缓急，先把最关键的部分落实掉。"
+    },
+    {
+      "id": 25,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": false,
+      "text": "在重要场合或截止日期临近前，我常常会感到明显的紧绷和焦虑。"
+    },
+    {
+      "id": 26,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": true,
+      "text": "相比认识很多新朋友，我更倾向于把精力留给极少数深交或独处时光。"
+    },
+    {
+      "id": 27,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": true,
+      "text": "如果现有方案已经足够好用，我觉得没必要为了追求新意去大改。"
+    },
+    {
+      "id": 28,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": true,
+      "text": "相比温和委婉地沟通，我更看重直截了当、把规则和利害摆在明面上。"
+    },
+    {
+      "id": 29,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": true,
+      "text": "当灵光一现或出现更好玩的事时，我很容易临时改变原本定好的计划。"
+    },
+    {
+      "id": 30,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": true,
+      "text": "周围人陷入紧张或抱怨时，我不太容易被他们的焦虑情绪带偏。"
+    },
+    {
+      "id": 31,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": false,
+      "text": "我习惯通过和别人聊天讨论来理清思路，而不是一个人闷着想。"
+    },
+    {
+      "id": 32,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": false,
+      "text": "我喜欢尝试从未吃过的食物、没去过的目的地或全新类型的体验。"
+    },
+    {
+      "id": 33,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": false,
+      "text": "我通常愿意先相信他人的善意，尽量给对方留出解释和余地。"
+    },
+    {
+      "id": 34,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": false,
+      "text": "在收尾阶段，我会仔细检查细节，尽量不留下明显的疏漏。"
+    },
+    {
+      "id": 35,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": false,
+      "text": "我的心情容易受到外界风吹草动的影响，起伏比周围人更明显。"
+    },
+    {
+      "id": 36,
+      "dimension": "E",
+      "poleHigh": "H",
+      "poleLow": "L",
+      "reverse": true,
+      "text": "除非确实有必要，我很少主动在群聊或公开场合发言表达自己。"
+    },
+    {
+      "id": 37,
+      "dimension": "O",
+      "poleHigh": "Q",
+      "poleLow": "R",
+      "reverse": true,
+      "text": "我更关心眼前实际可行的问题，对过于哲理或空泛的讨论兴趣不大。"
+    },
+    {
+      "id": 38,
+      "dimension": "A",
+      "poleHigh": "M",
+      "poleLow": "K",
+      "reverse": true,
+      "text": "面对不合理的要求，我能干脆地拒绝，不会因为怕伤感情而勉强答应。"
+    },
+    {
+      "id": 39,
+      "dimension": "C",
+      "poleHigh": "D",
+      "poleLow": "F",
+      "reverse": true,
+      "text": "我常常在临近截止时间前才集中爆发完成任务，平时不太按固定时间表走。"
+    },
+    {
+      "id": 40,
+      "dimension": "N",
+      "poleHigh": "A",
+      "poleLow": "C",
+      "reverse": true,
+      "text": "哪怕面对不确定的未来，我内心大多时候依然觉得踏实、有底气。"
+    }
+  ]
+}
